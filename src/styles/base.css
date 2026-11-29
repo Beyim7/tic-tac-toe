@@ -1,0 +1,392 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  --font-display: 'Outfit Variable', 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+
+  --tap: 44px;
+}
+
+:root,
+[data-theme='dark'] {
+  --bg: #09090f;
+  --bg-2: #11111b;
+  --card: #171725;
+  --card-2: #1d1d2e;
+  --card-glass: rgba(23, 23, 37, 0.72);
+  --elev: rgba(255, 255, 255, 0.035);
+  --elev-2: rgba(255, 255, 255, 0.06);
+  --elev-3: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-2: rgba(255, 255, 255, 0.12);
+  --highlight: rgba(255, 255, 255, 0.06);
+
+  --text: #f8fafc;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+
+  --accent: #8b5cf6;
+  --accent-2: #22d3ee;
+  --accent-strong: #7c3aed;
+  --x: #a78bfa;
+  --o: #22d3ee;
+  --danger: #fb7185;
+  --success: #34d399;
+  --warn: #fbbf24;
+
+  --x-soft: rgba(167, 139, 250, 0.14);
+  --o-soft: rgba(34, 211, 238, 0.12);
+  --accent-soft: rgba(139, 92, 246, 0.16);
+
+  --glow-x: drop-shadow(0 0 6px rgba(167, 139, 250, 0.55));
+  --glow-o: drop-shadow(0 0 6px rgba(34, 211, 238, 0.5));
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --backdrop: rgba(5, 5, 10, 0.62);
+
+  --glow-a: rgba(139, 92, 246, 0.2);
+  --glow-b: rgba(34, 211, 238, 0.12);
+  --grid-dot: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme='light'] {
+  --bg: #f4f4fa;
+  --bg-2: #ececf5;
+  --card: #ffffff;
+  --card-2: #f7f7fc;
+  --card-glass: rgba(255, 255, 255, 0.78);
+  --elev: rgba(17, 17, 40, 0.035);
+  --elev-2: rgba(17, 17, 40, 0.055);
+  --elev-3: rgba(17, 17, 40, 0.08);
+  --border: rgba(17, 17, 40, 0.08);
+  --border-2: rgba(17, 17, 40, 0.14);
+  --highlight: rgba(255, 255, 255, 0.9);
+
+  --text: #11111b;
+  --text-2: #5b6478;
+  --text-3: #8a93a6;
+
+  --accent: #7c3aed;
+  --accent-2: #0891b2;
+  --accent-strong: #6d28d9;
+  --x: #7c3aed;
+  --o: #0891b2;
+  --danger: #e11d48;
+  --success: #059669;
+
+  --x-soft: rgba(124, 58, 237, 0.1);
+  --o-soft: rgba(8, 145, 178, 0.1);
+  --accent-soft: rgba(124, 58, 237, 0.1);
+
+  --glow-x: drop-shadow(0 2px 6px rgba(124, 58, 237, 0.3));
+  --glow-o: drop-shadow(0 2px 6px rgba(8, 145, 178, 0.28));
+
+  --shadow-sm: 0 1px 2px rgba(17, 17, 40, 0.06);
+  --shadow-md: 0 8px 24px -10px rgba(17, 17, 40, 0.18);
+  --shadow-lg: 0 24px 60px -24px rgba(17, 17, 40, 0.28), 0 2px 6px rgba(17, 17, 40, 0.06);
+  --backdrop: rgba(30, 30, 50, 0.32);
+
+  --glow-a: rgba(139, 92, 246, 0.16);
+  --glow-b: rgba(34, 211, 238, 0.14);
+  --grid-dot: rgba(17, 17, 40, 0.07);
+}
+
+/* ==========================================================================
+   Reset / base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:disabled,
+button[aria-disabled='true'] {
+  cursor: default;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only:focus-visible {
+  /* keep invisible-but-focusable controls discoverable */
+  position: absolute !important;
+  width: auto;
+  height: auto;
+  clip: auto;
+  margin: 0;
+  padding: 6px 10px;
+  top: 10px;
+  left: 10px;
+  background: var(--card-2);
+  border-radius: var(--r-sm);
+  z-index: 5;
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* ==========================================================================
+   App shell + ambient background
+   ========================================================================== */
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-glow {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.glow-a {
+  top: -38vmax;
+  left: -26vmax;
+  background: radial-gradient(closest-side, var(--glow-a), transparent);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+
+.glow-b {
+  bottom: -40vmax;
+  right: -28vmax;
+  background: radial-gradient(closest-side, var(--glow-b), transparent);
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(8vmax, 6vmax, 0) scale(1.08);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate3d(-7vmax, -5vmax, 0) scale(1.1);
+  }
+}
+
+/* Screen transitions */
+.screen-host {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.screen-host.is-entering {
+  animation: screen-in 0.45s var(--ease-out) both;
+}
+
+.screen-host.is-leaving {
+  animation: screen-out 0.22s ease-in both;
+  pointer-events: none;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes screen-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.985);
+  }
+}
+
+.screen {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-t) + var(--s-3)) calc(var(--safe-r) + var(--s-4)) calc(var(--safe-b) + var(--s-4))
+    calc(var(--safe-l) + var(--s-4));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 48px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: var(--s-2);
+}
+
+/* Fatal error fallback */
+.fatal {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  gap: var(--s-4);
+  text-align: center;
+  padding: var(--s-6);
+}
+
+.fatal h1 {
+  font-family: var(--font-display);
+}
+
+/* ==========================================================================
+   Motion off (user setting or system "reduce motion")
+   ========================================================================== */
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+}

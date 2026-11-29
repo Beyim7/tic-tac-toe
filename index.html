@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090F" />
+    <meta name="description" content="Tic Tac Toe — the timeless classic, beautifully reimagined. Play a friend or an unbeatable AI." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tic Tac Toe" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Tic Tac Toe</title>
+    <script>
+      // Apply saved theme before first paint to avoid a flash.
+      try {
+        var s = JSON.parse(localStorage.getItem('ttt:v1:settings') || 'null');
+        if (s && s.theme === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F4F4FA');
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #09090F; }
+      html[data-theme='light'] { background: #F4F4FA; }
+      #splash {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        background: inherit; transition: opacity .45s ease, visibility .45s ease;
+      }
+      #splash.is-hidden { opacity: 0; visibility: hidden; }
+      #splash .sp { display: flex; gap: 14px; }
+      #splash i {
+        width: 18px; height: 18px; border-radius: 6px; display: block;
+        animation: sp 1s ease-in-out infinite;
+      }
+      #splash i:nth-child(1) { background: #A78BFA; }
+      #splash i:nth-child(2) { background: #8B5CF6; animation-delay: .12s; }
+      #splash i:nth-child(3) { background: #22D3EE; animation-delay: .24s; }
+      @keyframes sp { 0%, 100% { transform: scale(.6); opacity: .4; } 50% { transform: scale(1); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #splash i { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true"><div class="sp"><i></i><i></i><i></i></div></div>
+    <div id="root"></div>
+    <noscript>Tic Tac Toe needs JavaScript enabled to play.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
